@@ -1,9 +1,65 @@
 <!DOCTYPE html>
 <html>
     <head>
-        
+        <title> Main page </title>
+        <!-- Styles Link -->
+        <link rel = "stylesheet" href = "styles/main-page/general.css"> 
+        <link rel = "stylesheet" href = "styles/main-page/header.css">
+        <link rel = "stylesheet" href = "styles/main-page/sidebar.css">
+        <link rel = "stylesheet" href = "styles/main-page/list-container.css">
     </head>
     <body>
+        <div class = "header">    
+            <div> 
+                Simple To-Do list
+            </div>
+        </div>
+
+        <div class = "sidebar">
+            <div class = "sidebar-header"> 
+                <div class = "sidebar-title"> Projects </div>
+                <div class = "sidebar-header-right"> <div class = "project-add-button"> +</div> </div>
+            </div>
+            <div class = "sidebar-project-container">
+                <div class = "project-card"> 
+                    <div class = "project-card-title"> Project 1 </div>
+                    <div class = "project-card-detail"> 
+                        <div class = "project-card-due-date"> 
+                            <div class = "project-card-clock"></div>
+                            19 Jan 2027 
+                        </div>
+                        <div class = "project-card-check-count">
+                            <div class = "project-card-square-check"></div>
+                             0/1 
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class = "list-container"> 
+            <div style = "
+                background-color: lightcoral;
+                display: flex;
+                flex-direction: column;  
+                padding-left: 12px;
+                padding-top: 10px;
+            ">
+                <div style = "
+                    margin-bottom: 5px;  
+                "> Title </div>
+                <div style = "
+                    padding-left: 30px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                ">
+                    <div> wow </div>
+                    <div> wow 2 </div>
+                </div>
+            </div>
+            
+        </div>
 
     </body>
 </html>
