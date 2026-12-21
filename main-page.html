@@ -6,7 +6,7 @@
         <link rel = "stylesheet" href = "styles/main-page/general.css"> 
         <link rel = "stylesheet" href = "styles/main-page/header.css">
         <link rel = "stylesheet" href = "styles/main-page/sidebar.css">
-        <link rel = "stylesheet" href = "styles/main-page/list-container.css">
+        <link rel = "stylesheet" href = "styles/main-page/task-section.css">
     </head>
     <body>
         <div class = "header">    
@@ -37,25 +37,36 @@
                 
             </div>
         </div>
-        <div class = "list-container"> 
-            <div style = "
-                background-color: lightcoral;
-                display: flex;
-                flex-direction: column;  
-                padding-left: 12px;
-                padding-top: 10px;
-            ">
-                <div style = "
-                    margin-bottom: 5px;  
-                "> Title </div>
-                <div style = "
-                    padding-left: 30px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 5px;
-                ">
-                    <div> wow </div>
-                    <div> wow 2 </div>
+        <div class = "task-section"> 
+            <div class = "task-section-header"> 
+                <div class = "task-section-title"> Task lists </div>
+            </div>
+            <div class = "task-section-container">
+                <div class = "task-card"> 
+                    <div class = "task-card-title"> 
+                        <div class = "task-card-icon"></div>
+                        Do the dishes 
+                    </div>
+                    <div class = "checklist-container"> 
+                        <div class = "checklist-item"> 
+                            <div class = "checkbox-false"> </div>
+                            wow 
+                        </div>
+                        <div class = "checklist-item"> 
+                            <div class = "checkbox-false"> </div>
+                            wow 
+                        </div>
+                        <div class = "checklist-add-item"> 
+                            <div class = "checklist-add-icon"></div>
+                            Add subtask...
+                        </div>
+                    </div>
+                </div>
+                <div class = "task-card-add"> 
+                    <div class = "task-card-add-title"> 
+                        <div class = "task-card-add-icon"></div>
+                        Add task...
+                    </div>
                 </div>
             </div>
             

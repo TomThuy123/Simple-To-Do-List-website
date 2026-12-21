@@ -1,0 +1,246 @@
+.task-section {
+    position: fixed;
+    background-color: rgb(250,250,250);
+
+    left: 300px;
+    right: 0px;
+    top: 80px;
+    bottom: 0px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    user-select: none;
+}
+
+.task-section-header {
+    height: 50px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    border-color: rgb(75, 75, 75);
+    border-style: solid;
+    border-bottom-width: 2px;
+    border-right-width: 0px;
+}
+
+.task-section-title {
+    background-color: rgb(230,230,230);
+
+    padding-left: 10px;
+    height: 100%;
+
+    font-weight: 500;
+    font-size: 20px;
+    
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 4;
+}
+
+.task-section-container {
+    padding-top: 11px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Task Card */
+
+.task-card {
+    display: flex;
+    flex-direction: column;  
+    padding-left: 12px;
+    padding-top: 1px;
+    padding-bottom: 15px;
+
+    font-size: 20px;
+}
+
+.task-card-title {
+    margin-bottom: 7px;      
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.task-card-icon {
+    width: 24px;
+    height: 24px;
+
+    background-color: rgb(36, 36, 36);
+
+    mask-image: url("../../images/square-text.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+}
+
+/* Adding task-card */
+
+.task-card-add {
+    color: rgb(36, 36, 36, 0.6);
+
+    display: flex;
+    flex-direction: column;  
+    justify-content: center;
+    padding-left: 12px;
+
+    font-size: 20px;
+
+    transition: 
+        background-color 0.2s,
+        color 0.2s;
+
+    cursor: pointer;
+    
+}
+
+.task-card-add-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.task-card-add-icon {
+    width: 24px;
+    height: 24px;
+
+    background-color: rgb(36, 36, 36, 0.6);
+
+    mask-image: url("../../images/square-plus.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+
+    transition: 
+        background-color 0.2s;
+}
+
+.task-card-add:hover {
+    color: rgb(36, 36, 36, 0.9);
+    background-color: rgb(238, 238, 238);
+}
+
+.task-card-add:hover .task-card-add-icon{
+    background-color: rgb(36, 36, 36, 0.9);
+}
+
+.task-card-add:active {
+    color: rgb(36, 36, 36, 1);
+    background-color: rgb(218,218,218);
+    transition-duration: 0.05s;
+}
+
+.task-card-add:active .task-card-add-icon{
+    background-color: rgb(36, 36, 36, 1);
+    transition-duration: 0.05s;
+}
+
+/* Checklist container */
+
+.checklist-container {
+    padding-left: 27px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.checklist-item {
+
+    font-size: 18px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.checkbox-false {
+    width: 18px;
+    height: 18px;
+
+    background-color: rgb(36, 36, 36);
+
+    mask-image: url("../../images/square.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+}
+
+.checklist-add-item {
+    background-color: white;
+    font-size: 18px;
+
+    color: rgb(36, 36, 36, 0.6);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 0.2s,
+        color 0.2s;
+
+    order: 999;
+}
+
+.checklist-add-icon {
+    width: 18px;
+    height: 18px;
+
+    background-color: rgb(36, 36, 36, 0.6);
+
+    mask-image: url("../../images/square-plus.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+
+    transition: 
+        background-color 0.2s;
+}
+
+.checklist-add-item {
+    background-color: rgb(250,250,250);
+    font-size: 18px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.checklist-add-item:hover {
+    background-color: rgb(238, 238, 238);
+    color: rgb(36, 36, 36, 0.9);
+}
+
+.checklist-add-item:hover .checklist-add-icon{
+    background-color: rgb(36, 36, 36, 0.9);
+}
+
+.checklist-add-item:active {
+    background-color: rgb(218, 218, 218);
+    color: rgb(36, 36, 36, 1);
+    transition-duration: 0.05s;
+}
+
+.checklist-add-item:active .checklist-add-icon {
+    background-color: rgb(36, 36, 36, 1);
+    transition-duration: 0.05s;
+}
