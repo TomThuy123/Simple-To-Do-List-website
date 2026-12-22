@@ -18,23 +18,9 @@
         <div class = "sidebar">
             <div class = "sidebar-header"> 
                 <div class = "sidebar-title"> Projects </div>
-                <div class = "sidebar-header-right"> <div class = "project-add-button"> +</div> </div>
+                <div class = "sidebar-header-right"> <div class = "project-add-button | js-project-add-button"> +</div> </div>
             </div>
-            <div class = "sidebar-project-container">
-                <div class = "project-card"> 
-                    <div class = "project-card-title"> Project 1 </div>
-                    <div class = "project-card-detail"> 
-                        <div class = "project-card-due-date"> 
-                            <div class = "project-card-clock"></div>
-                            19 Jan 2027 
-                        </div>
-                        <div class = "project-card-check-count">
-                            <div class = "project-card-square-check"></div>
-                             0/1 
-                        </div>
-                    </div>
-                </div>
-                
+            <div class = "sidebar-project-container | js-sidebar-project-container">            
             </div>
         </div>
         <div class = "task-section"> 
@@ -45,32 +31,23 @@
                 <div class = "task-card"> 
                     <div class = "task-card-title"> 
                         <div class = "task-card-icon"></div>
-                        Do the dishes 
+                        <div class = "task-card-content">New task</div>
                     </div>
-                    <div class = "checklist-container"> 
-                        <div class = "checklist-item"> 
-                            <div class = "checkbox-false"> </div>
+                    <div class = "subtask-container"> 
+                        <div class = "subtask-item"> 
+                            <div class = "subtask-false"> </div>
                             wow 
                         </div>
-                        <div class = "checklist-item"> 
-                            <div class = "checkbox-false"> </div>
+                        <div class = "subtask-item"> 
+                            <div class = "subtask-false"> </div>
                             wow 
                         </div>
-                        <div class = "checklist-add-item"> 
-                            <div class = "checklist-add-icon"></div>
-                            Add subtask...
-                        </div>
-                    </div>
-                </div>
-                <div class = "task-card-add"> 
-                    <div class = "task-card-add-title"> 
-                        <div class = "task-card-add-icon"></div>
-                        Add task...
                     </div>
                 </div>
             </div>
             
         </div>
-
+        <script src = "./scripts/main-page/main.js" type = "module"></script>
     </body>
+    
 </html>

@@ -26,6 +26,8 @@
     border-style: solid;
     border-bottom-width: 2px;
     border-right-width: 0px;
+
+    flex-shrink: 0; 
 }
 
 .task-section-title {
@@ -150,14 +152,14 @@
 
 /* Checklist container */
 
-.checklist-container {
+.subtask-container {
     padding-left: 27px;
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
 
-.checklist-item {
+.subtask-item {
 
     font-size: 18px;
 
@@ -166,7 +168,7 @@
     align-items: center;
 }
 
-.checkbox-false {
+.subtask-false {
     width: 18px;
     height: 18px;
 
@@ -180,7 +182,7 @@
     margin-right: 5px;
 }
 
-.checklist-add-item {
+.subtask-add-item {
     background-color: white;
     font-size: 18px;
 
@@ -199,7 +201,7 @@
     order: 999;
 }
 
-.checklist-add-icon {
+.subtask-add-icon {
     width: 18px;
     height: 18px;
 
@@ -216,31 +218,22 @@
         background-color 0.2s;
 }
 
-.checklist-add-item {
-    background-color: rgb(250,250,250);
-    font-size: 18px;
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.checklist-add-item:hover {
+.subtask-add-item:hover {
     background-color: rgb(238, 238, 238);
     color: rgb(36, 36, 36, 0.9);
 }
 
-.checklist-add-item:hover .checklist-add-icon{
+.subtask-add-item:hover .subtask-add-icon{
     background-color: rgb(36, 36, 36, 0.9);
 }
 
-.checklist-add-item:active {
+.subtask-add-item:active {
     background-color: rgb(218, 218, 218);
     color: rgb(36, 36, 36, 1);
     transition-duration: 0.05s;
 }
 
-.checklist-add-item:active .checklist-add-icon {
+.subtask-add-item:active .subtask-add-icon {
     background-color: rgb(36, 36, 36, 1);
     transition-duration: 0.05s;
 }
