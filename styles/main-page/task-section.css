@@ -92,6 +92,29 @@
     margin-right: 5px;
 }
 
+.task-delete {
+    width: 24px;
+    height: 24px;
+
+    background-color: rgb(36, 36, 36, 0.6);
+
+    mask-image: url("../../images/circle-x.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-left: 4px;
+
+    transition: 
+        background-color 0.2s;
+
+    cursor: pointer;
+}
+
+.task-delete:hover {
+    background-color: rgb(36, 36, 36, 0.9);
+}
+
 /* Task editable content*/
 
 .task-card-content {
@@ -201,6 +224,29 @@
     cursor: pointer;
 }
 
+.subtask-delete {
+    width: 18px;
+    height: 18px;
+
+    background-color: rgb(36, 36, 36, 0.6);
+
+    mask-image: url("../../images/circle-x.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+
+    transition: 
+        background-color 0.2s;
+
+    cursor: pointer;
+}
+
+.subtask-delete:hover {
+    background-color: rgb(36, 36, 36, 0.9);
+}
+
 .subtask-true {
     mask-image: url("../../images/square-check-true.svg");
 }
@@ -212,6 +258,7 @@
     min-height: 1.2em;   
     user-select: text;
     border-radius: 4px;
+    margin-right: 4px;
 }
 
 .subtask-content:focus {

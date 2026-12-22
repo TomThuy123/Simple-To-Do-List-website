@@ -5,13 +5,20 @@ import { adjustEditable } from '../utils/editabletext.js';
 // Classes
 export const ProjectManager = {
     projectStorage: [],
+    selectedProjectId: null, 
     createNewProject(){
         const newProject = new Project;
         this.projectStorage.push(newProject);
+        
+        this.selectedProjectId = newProject.projectId;
 
+        // Rendering lists
         this.renderProjectList();
         newProject.renderTaskList();
+
+        // Changing task list title
         document.querySelector('.task-section-title').innerHTML = `${newProject.projectName}`;
+
         return newProject; 
     },
     renderProjectList(){
@@ -41,6 +48,7 @@ export const ProjectManager = {
                             <div class = "js-subtask-count-${project.projectId}"></div> 
                         </div>
                     </div>
+                    <div class = "project-delete | js-project-delete-${project.projectId}"></div>
                 </div>
             `
             containerHTML += projectHTML;
@@ -50,12 +58,14 @@ export const ProjectManager = {
         this.projectStorage.forEach((project, index) => {
             // Select Project
             document.querySelector(`.js-project-card-${project.projectId}`).addEventListener('click', () => {
+                this.selectedProjectId = project.projectId;
                 project.renderTaskList();
                 document.querySelector('.task-section-title').innerHTML = `${project.projectName}`;
             })
             // Select Date
             const dateInput = document.querySelector(`.js-due-date-input-${project.projectId}`);
             dateInput.addEventListener('change', () => {
+                if (!dateInput.value) return;
                 project.dueDate = dayjs(dateInput.value);
                 this.renderProjectList();
             });
@@ -84,8 +94,25 @@ export const ProjectManager = {
             const title = document.querySelector(`.js-project-title-text-${project.projectId}`);
             adjustEditable(title, 30, (newName) => { 
                 project.projectName = newName; 
-                document.querySelector('.task-section-title').innerHTML = `${newName}`;
+                if(project.projectId == this.selectedProjectId){
+                    document.querySelector('.task-section-title').innerHTML = `${newName}`
+                };
             });
+            // Delete project
+            document.querySelector(`.js-project-delete-${project.projectId}`).addEventListener('click',(event) => {
+                event.stopPropagation();
+
+                // Removal from html
+                if (this.selectedProjectId === project.projectId) {
+                    this.selectedProjectId = null;
+                    document.querySelector('.task-section-container').innerHTML = '';
+                    document.querySelector('.task-section-title').innerHTML = 'Task lists';
+                }
+
+                // Removal from data
+                this.projectStorage.splice(index,1);
+                this.renderProjectList();
+            })
         })
     },
 
@@ -118,6 +145,7 @@ class Project {
                         <div class = "task-card-icon"></div>
                         <div contenteditable="true" class = "task-card-content | 
                             js-task-card-content-${task.taskId}" spellcheck = "false">${task.taskName}</div>
+                        <div class = "task-delete | js-task-delete-${task.taskId}"></div>
                     </div>
                     <div class = "subtask-container"> 
                     </div>
@@ -136,17 +164,23 @@ class Project {
             </div>
         `; 
         taskContainer.innerHTML = containerHTML;
-        // Rendering each subtask after HTML insert
-        this.taskList.forEach((task) => {
-            task.renderSubtaskList();
-            // Renaming task
-            const title = document.querySelector(`.js-task-card-content-${task.taskId}`);
-            adjustEditable(title, 60, (newName) => { task.taskName = newName; });
-        });
         // Add button functionality for task
         document.querySelector(`.js-task-card-add-${this.projectId}`).addEventListener('click',() => {
             this.createNewTask();
         })
+        // Rendering each subtask after HTML insert
+        this.taskList.forEach((task, index) => {
+            task.renderSubtaskList();
+            // Renaming task
+            const title = document.querySelector(`.js-task-card-content-${task.taskId}`);
+            adjustEditable(title, 60, (newName) => { task.taskName = newName; });
+            // Delete task
+            document.querySelector(`.js-task-delete-${task.taskId}`).addEventListener('click', () => {
+                this.taskList.splice(index, 1);  
+                this.renderTaskList();
+                ProjectManager.renderProjectList(); 
+            });
+        });
 
     };
 }
@@ -178,6 +212,7 @@ class Task {
                     <div class = "subtask-false | js-subtask-state-${subtask.subtaskId} | ${subtaskTrueClass}"> </div>
                     <div class = "subtask-content | js-subtask-content-${subtask.subtaskId}" contenteditable = "true" 
                     spellcheck = "false">${subtask.subtaskName}</div>
+                    <div class = "subtask-delete | js-subtask-delete-${subtask.subtaskId}"></div>
                 </div>
             `
         });
@@ -212,6 +247,12 @@ class Task {
                 }
                 ProjectManager.renderProjectList();
             })
+            // Removing subtask
+            document.querySelector(`.js-subtask-delete-${subtask.subtaskId}`).addEventListener('click', () => {
+                this.subtaskList.splice(index, 1);  
+                this.renderSubtaskList();
+                ProjectManager.renderProjectList(); 
+            });
         })
     }
 }

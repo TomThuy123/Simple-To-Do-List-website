@@ -134,7 +134,33 @@
     user-select: none;
     cursor: pointer;
 
+    position: relative;
+
     order: 999;
+}
+
+.project-delete {
+    width: 24px;
+    height: 24px;
+
+    top: 6px;
+    right: 6px;
+
+    background-color: rgb(36, 36, 36, 0.4);
+
+    mask-image: url("../../images/circle-x.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    position: absolute;
+
+    transition: 
+        background-color 0.2s;
+}
+
+.project-delete:hover {
+    background-color: rgb(36, 36, 36, 0.8);
 }
 
 /* Project editable content */
