@@ -21,9 +21,15 @@ export const ProjectManager = {
                 <div class = "project-card | js-project-card-${project.projectId}"> 
                     <div class = "project-card-title"> ${project.projectName} </div>
                     <div class = "project-card-detail"> 
-                        <div class = "project-card-due-date"> 
+                        <div class = "project-card-due-date | js-due-date-button-${project.projectId}"> 
                             <div class = "project-card-clock"></div>
-                            19 Jan 2027 
+                            <input 
+                                type="date" class="due-date-input | js-due-date-input-${project.projectId}" 
+                                value="${project.dueDate.format('YYYY-MM-DD')}"
+                            >
+                            <div class="js-due-date-text-${project.projectId}"> 
+                                ${project.dueDate.format('D MMM YYYY')} 
+                            </div>
                         </div>
                         <div class = "project-card-check-count">
                             <div class = "project-card-square-check"></div>
@@ -35,10 +41,22 @@ export const ProjectManager = {
             containerHTML += projectHTML;
         });
         projectContainer.innerHTML = containerHTML;
+        // Project card functionality
         this.projectStorage.forEach((project, index) => {
+            // Select Project
             document.querySelector(`.js-project-card-${project.projectId}`).addEventListener('click', () => {
                 project.renderTaskList();
             })
+            // Select Date
+            const dateInput = document.querySelector(`.js-due-date-input-${project.projectId}`);
+            dateInput.addEventListener('change', () => {
+                project.dueDate = dayjs(dateInput.value);
+                this.renderProjectList();
+            });
+            document.querySelector(`.js-due-date-button-${project.projectId}`).addEventListener('click', (event) => {
+                event.stopPropagation();  
+                dateInput.showPicker();    
+            });
         })
     },
 

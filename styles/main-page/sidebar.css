@@ -100,11 +100,13 @@
     flex: 1;
 
     overflow-y: auto;
+
+    padding-bottom: 50px;
 }
 
 
 .project-card {
-    background-color: rgb(202, 202, 202);  
+    background-color: rgb(210, 210, 210);  
     
     width: 90%;  
     height: 65px;
@@ -159,7 +161,7 @@
 
     font-size: 14px;
 
-    padding-left: 15px;
+    padding-left: 11px;
 }
 
 .project-card-clock {
@@ -181,10 +183,42 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    align-self: center; 
+    
+    position: relative;   
 
     color: rgb(36, 36, 36);
 
-    margin-right: 5px;
+    border-radius: 6px;
+
+    padding-right: 4px;
+    padding-left: 4px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+
+    margin-right: 1px;
+
+    transition: 
+        background-color 0.2s;
+}
+
+.project-card-due-date:hover{
+    background-color: rgb(191, 191, 191);
+}
+
+.project-card-due-date:active{
+    background-color: rgb(174, 174, 174);
+    transition-duration: 0.05s;
+}
+
+
+.due-date-input {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .project-card-square-check {
