@@ -4,7 +4,7 @@ import { adjustEditable } from '../utils/editabletext.js';
 
 // Classes
 export const ProjectManager = {
-    projectStorage: [],
+    projectStorage: null,
     selectedProjectId: null, 
     createNewProject(){
         const newProject = new Project;
@@ -17,9 +17,32 @@ export const ProjectManager = {
         newProject.renderTaskList();
 
         // Changing task list title
-        document.querySelector('.task-section-title').innerHTML = `${newProject.projectName}`;
+        document.querySelector('.task-section-title').textContent = `${newProject.projectName}`;
 
+        // Save data
+        ProjectManager.saveToStorage();
         return newProject; 
+    },
+    loadFromStorage(){
+        const savedProjects = JSON.parse(localStorage.getItem('projects')) || [];
+
+        this.projectStorage = savedProjects.map((savedProject) => {
+            // Assigning project
+            const project = Object.assign(new Project, savedProject);
+            project.dueDate = dayjs(savedProject.dueDate);
+
+            project.taskList = savedProject.taskList.map((savedTask) => {
+                const task = Object.assign(new Task, savedTask);
+                task.subtaskList = savedTask.subtaskList.map((savedSubtask) => {
+                    return Object.assign(new Subtask, savedSubtask);
+                });
+                return task;
+            });
+            return project;
+        });
+    },
+    saveToStorage(){
+        localStorage.setItem('projects', JSON.stringify(this.projectStorage));
     },
     renderProjectList(){
         const projectContainer = document.querySelector('.js-sidebar-project-container');
@@ -30,7 +53,7 @@ export const ProjectManager = {
                 <div class = "project-card | js-project-card-${project.projectId}"> 
                     <div class = "project-card-title"> 
                         <div class = "project-title-text | js-project-title-text-${project.projectId}" contenteditable="true" 
-                        spellcheck = "false">${project.projectName}</div> 
+                        spellcheck = "false"></div> 
                     </div>
                     <div class = "project-card-detail"> 
                         <div class = "project-card-due-date | js-due-date-button-${project.projectId}"> 
@@ -60,7 +83,8 @@ export const ProjectManager = {
             document.querySelector(`.js-project-card-${project.projectId}`).addEventListener('click', () => {
                 this.selectedProjectId = project.projectId;
                 project.renderTaskList();
-                document.querySelector('.task-section-title').innerHTML = `${project.projectName}`;
+                // Changing task list title
+                document.querySelector('.task-section-title').textContent = `${project.projectName}`;
             })
             // Select Date
             const dateInput = document.querySelector(`.js-due-date-input-${project.projectId}`);
@@ -68,6 +92,9 @@ export const ProjectManager = {
                 if (!dateInput.value) return;
                 project.dueDate = dayjs(dateInput.value);
                 this.renderProjectList();
+
+                // Save data
+                this.saveToStorage();
             });
             document.querySelector(`.js-due-date-button-${project.projectId}`).addEventListener('click', (event) => {
                 event.stopPropagation();  
@@ -92,11 +119,16 @@ export const ProjectManager = {
             }
             // Renaming project name
             const title = document.querySelector(`.js-project-title-text-${project.projectId}`);
+            title.textContent = project.projectName;
             adjustEditable(title, 30, (newName) => { 
                 project.projectName = newName; 
                 if(project.projectId == this.selectedProjectId){
-                    document.querySelector('.task-section-title').innerHTML = `${newName}`
+                    // Changing task list title
+                    document.querySelector('.task-section-title').textContent = `${newName}`
                 };
+
+                // Save data
+                ProjectManager.saveToStorage();
             });
             // Delete project
             document.querySelector(`.js-project-delete-${project.projectId}`).addEventListener('click',(event) => {
@@ -112,6 +144,9 @@ export const ProjectManager = {
                 // Removal from data
                 this.projectStorage.splice(index,1);
                 this.renderProjectList();
+
+                // Save data
+                ProjectManager.saveToStorage();
             })
         })
     },
@@ -132,6 +167,9 @@ class Project {
         const newTask = new Task;
         this.taskList.push(newTask);
         this.renderTaskList();
+
+        // Save data
+        ProjectManager.saveToStorage();
     };
     renderTaskList(){
         const taskContainer = document.querySelector('.task-section-container');
@@ -144,7 +182,7 @@ class Project {
                     <div class = "task-card-title"> 
                         <div class = "task-card-icon"></div>
                         <div contenteditable="true" class = "task-card-content | 
-                            js-task-card-content-${task.taskId}" spellcheck = "false">${task.taskName}</div>
+                            js-task-card-content-${task.taskId}" spellcheck = "false"></div>
                         <div class = "task-delete | js-task-delete-${task.taskId}"></div>
                     </div>
                     <div class = "subtask-container"> 
@@ -173,12 +211,17 @@ class Project {
             task.renderSubtaskList();
             // Renaming task
             const title = document.querySelector(`.js-task-card-content-${task.taskId}`);
-            adjustEditable(title, 60, (newName) => { task.taskName = newName; });
+            title.textContent = task.taskName;
+            adjustEditable(title, 60, (newName) => { task.taskName = newName; ProjectManager.saveToStorage();});
+
             // Delete task
             document.querySelector(`.js-task-delete-${task.taskId}`).addEventListener('click', () => {
                 this.taskList.splice(index, 1);  
                 this.renderTaskList();
                 ProjectManager.renderProjectList(); 
+
+                // Save data
+                ProjectManager.saveToStorage();
             });
         });
 
@@ -199,6 +242,9 @@ class Task {
         this.subtaskList.push(newSubtask);
         this.renderSubtaskList();
         ProjectManager.renderProjectList();
+
+        // Save data
+        ProjectManager.saveToStorage();
     }
     renderSubtaskList(){
         const subtaskContainer = document.querySelector(`.js-task-card-${this.taskId} .subtask-container`);
@@ -211,7 +257,7 @@ class Task {
                 <div class = "subtask-item"> 
                     <div class = "subtask-false | js-subtask-state-${subtask.subtaskId} | ${subtaskTrueClass}"> </div>
                     <div class = "subtask-content | js-subtask-content-${subtask.subtaskId}" contenteditable = "true" 
-                    spellcheck = "false">${subtask.subtaskName}</div>
+                    spellcheck = "false"></div>
                     <div class = "subtask-delete | js-subtask-delete-${subtask.subtaskId}"></div>
                 </div>
             `
@@ -233,7 +279,8 @@ class Task {
         this.subtaskList.forEach((subtask, index) => {
             // Renaming subtask
             const title = document.querySelector(`.js-subtask-content-${subtask.subtaskId}`)
-            adjustEditable(title, 60, (newName) => { subtask.subtaskName = newName; });
+            title.textContent = subtask.subtaskName;
+            adjustEditable(title, 60, (newName) => { subtask.subtaskName = newName; ProjectManager.saveToStorage();});
             const subtaskStateButton = document.querySelector(`.js-subtask-state-${subtask.subtaskId}`);
             subtaskStateButton.addEventListener('click', (event) => {
                 event.stopPropagation();
@@ -246,12 +293,18 @@ class Task {
                     subtaskStateButton.classList.remove("subtask-true");
                 }
                 ProjectManager.renderProjectList();
+
+                // Save data
+                ProjectManager.saveToStorage();
             })
             // Removing subtask
             document.querySelector(`.js-subtask-delete-${subtask.subtaskId}`).addEventListener('click', () => {
                 this.subtaskList.splice(index, 1);  
                 this.renderSubtaskList();
                 ProjectManager.renderProjectList(); 
+
+                // Save data
+                ProjectManager.saveToStorage();
             });
         })
     }
@@ -268,5 +321,6 @@ class Subtask {
     state;
 }
 
-// Functions
+// Start
+
 
