@@ -110,6 +110,12 @@
     
 }
 
+.task-card-content {
+    min-width: 100px;
+    min-height: 1.2em;   
+    user-select: none;
+}
+
 .task-card-add-title {
     display: flex;
     flex-direction: row;

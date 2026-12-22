@@ -82,6 +82,7 @@ export const ProjectManager = {
             })
             title.addEventListener('blur', () => {
                 project.projectName = title.textContent.trim(); // Remove start and end spaces of string
+                window.getSelection().removeAllRanges(); // Remove blue selection
             });
             title.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter') {
@@ -127,7 +128,8 @@ class Project {
                 <div class = "task-card | js-task-card-${task.taskId}">
                     <div class = "task-card-title"> 
                         <div class = "task-card-icon"></div>
-                        <div class = "task-card-content">${task.taskName}</div>
+                        <div contenteditable="true" class = "task-card-content | 
+                            js-task-card-content-${task.taskId}" spellcheck = "false">${task.taskName}</div>
                     </div>
                     <div class = "subtask-container"> 
                     </div>
@@ -149,6 +151,29 @@ class Project {
         // Rendering each subtask after HTML insert
         this.taskList.forEach((task) => {
             task.renderSubtaskList();
+            // Renaming task
+            const title = document.querySelector(`.js-task-card-content-${task.taskId}`);
+            title.addEventListener('click', (event) =>{
+                event.stopPropagation()
+            })
+            title.addEventListener('blur', () => {
+                task.taskName = title.textContent.trim(); // Remove start and end spaces of string
+                window.getSelection().removeAllRanges(); // Remove blue selection
+            });
+            title.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();   // no new line
+                    title.blur();             // finish editing, which saves
+                }
+            });
+            title.addEventListener('beforeinput', (event) => {
+                if (!event.data) return;   // allow deleting
+                const selected = window.getSelection().toString().length;
+                const newLength = title.textContent.length - selected + event.data.length;
+                if (newLength > 60) {
+                    event.preventDefault();   // block the typing
+                }
+            });
         });
         // Add button functionality for task
         document.querySelector(`.js-task-card-add-${this.projectId}`).addEventListener('click',() => {
