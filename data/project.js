@@ -19,7 +19,10 @@ export const ProjectManager = {
         this.projectStorage.forEach((project, index) => {
             const projectHTML =`
                 <div class = "project-card | js-project-card-${project.projectId}"> 
-                    <div class = "project-card-title"> ${project.projectName} </div>
+                    <div class = "project-card-title"> 
+                        <div class = "project-title-text | js-project-title-text-${project.projectId}" contenteditable="true" 
+                        spellcheck = "false">${project.projectName}</div> 
+                    </div>
                     <div class = "project-card-detail"> 
                         <div class = "project-card-due-date | js-due-date-button-${project.projectId}"> 
                             <div class = "project-card-clock"></div>
@@ -32,8 +35,8 @@ export const ProjectManager = {
                             </div>
                         </div>
                         <div class = "project-card-check-count">
-                            <div class = "project-card-square-check"></div>
-                             0/1 
+                            <div class = "project-card-square-check | js-project-card-square-check-${project.projectId}"></div>
+                            <div class = "js-subtask-count-${project.projectId}"></div> 
                         </div>
                     </div>
                 </div>
@@ -56,6 +59,43 @@ export const ProjectManager = {
             document.querySelector(`.js-due-date-button-${project.projectId}`).addEventListener('click', (event) => {
                 event.stopPropagation();  
                 dateInput.showPicker();    
+            });
+            // Subtask count
+            let totalSubtask = 0;
+            project.taskList.forEach((task, index) => {
+                totalSubtask += task.subtaskList.length;
+            })
+            const subtaskCountElement = document.querySelector(`.js-subtask-count-${project.projectId}`)
+            const checkBoxElement = document.querySelector(`.js-project-card-square-check-${project.projectId}`)
+            if(totalSubtask){
+                subtaskCountElement.innerHTML = `0/${totalSubtask}`;
+                checkBoxElement.style.opacity = 1;
+            }
+            else{
+                subtaskCountElement.innerHTML = ``;
+                checkBoxElement.style.opacity = 0;
+            }
+            // Renaming project name
+            const title = document.querySelector(`.js-project-title-text-${project.projectId}`);
+            title.addEventListener('click', (event) =>{
+                event.stopPropagation()
+            })
+            title.addEventListener('blur', () => {
+                project.projectName = title.textContent.trim(); // Remove start and end spaces of string
+            });
+            title.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();   // no new line
+                    title.blur();             // finish editing, which saves
+                }
+            });
+            title.addEventListener('beforeinput', (event) => {
+                if (!event.data) return;   // allow deleting
+                const selected = window.getSelection().toString().length;
+                const newLength = title.textContent.length - selected + event.data.length;
+                if (newLength > 30) {
+                    event.preventDefault();   // block the typing
+                }
             });
         })
     },
@@ -131,6 +171,7 @@ class Task {
         const newSubtask = new Subtask;
         this.subtaskList.push(newSubtask);
         this.renderSubtaskList();
+        ProjectManager.renderProjectList();
     }
     renderSubtaskList(){
         const subtaskContainer = document.querySelector(`.js-task-card-${this.taskId} .subtask-container`);
