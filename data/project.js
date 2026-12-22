@@ -1,5 +1,6 @@
 // Modules
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
+import { adjustEditable } from '../utils/editabletext.js';
 
 // Classes
 export const ProjectManager = {
@@ -77,27 +78,7 @@ export const ProjectManager = {
             }
             // Renaming project name
             const title = document.querySelector(`.js-project-title-text-${project.projectId}`);
-            title.addEventListener('click', (event) =>{
-                event.stopPropagation()
-            })
-            title.addEventListener('blur', () => {
-                project.projectName = title.textContent.trim(); // Remove start and end spaces of string
-                window.getSelection().removeAllRanges(); // Remove blue selection
-            });
-            title.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') {
-                    event.preventDefault();   // no new line
-                    title.blur();             // finish editing, which saves
-                }
-            });
-            title.addEventListener('beforeinput', (event) => {
-                if (!event.data) return;   // allow deleting
-                const selected = window.getSelection().toString().length;
-                const newLength = title.textContent.length - selected + event.data.length;
-                if (newLength > 30) {
-                    event.preventDefault();   // block the typing
-                }
-            });
+            adjustEditable(title, 30, (newName) => { project.projectName = newName; });
         })
     },
 
@@ -153,27 +134,7 @@ class Project {
             task.renderSubtaskList();
             // Renaming task
             const title = document.querySelector(`.js-task-card-content-${task.taskId}`);
-            title.addEventListener('click', (event) =>{
-                event.stopPropagation()
-            })
-            title.addEventListener('blur', () => {
-                task.taskName = title.textContent.trim(); // Remove start and end spaces of string
-                window.getSelection().removeAllRanges(); // Remove blue selection
-            });
-            title.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') {
-                    event.preventDefault();   // no new line
-                    title.blur();             // finish editing, which saves
-                }
-            });
-            title.addEventListener('beforeinput', (event) => {
-                if (!event.data) return;   // allow deleting
-                const selected = window.getSelection().toString().length;
-                const newLength = title.textContent.length - selected + event.data.length;
-                if (newLength > 60) {
-                    event.preventDefault();   // block the typing
-                }
-            });
+            adjustEditable(title, 60, (newName) => { task.taskName = newName; });
         });
         // Add button functionality for task
         document.querySelector(`.js-task-card-add-${this.projectId}`).addEventListener('click',() => {
@@ -207,7 +168,8 @@ class Task {
             subtaskHTML += `
                 <div class = "subtask-item"> 
                     <div class = "subtask-false"> </div>
-                    ${subtask.subtaskName}
+                    <div class = "subtask-content | js-subtask-content-${subtask.subtaskId}" contenteditable = "true" 
+                    spellcheck = "false">${subtask.subtaskName}</div>
                 </div>
             `
         });
@@ -223,6 +185,12 @@ class Task {
         // Add button functionality for subtask
         document.querySelector(`.js-subtask-add-item-${this.taskId}`).addEventListener('click', () => {
             this.createNewSubtask();
+        })
+        // Subtask functionality
+        this.subtaskList.forEach((subtask, index) => {
+            // Renaming subtask
+            const title = document.querySelector(`.js-subtask-content-${subtask.subtaskId}`)
+            adjustEditable(title, 60, (newName) => { subtask.subtaskName = newName; });
         })
     }
 }
