@@ -18,8 +18,8 @@ export const ProjectManager = {
         let containerHTML = ``;
         this.projectStorage.forEach((project, index) => {
             const projectHTML =`
-                <div class = "project-card"> 
-                    <div class = "project-card-title"> Project 1 </div>
+                <div class = "project-card | js-project-card-${project.projectId}"> 
+                    <div class = "project-card-title"> ${project.projectName} </div>
                     <div class = "project-card-detail"> 
                         <div class = "project-card-due-date"> 
                             <div class = "project-card-clock"></div>
@@ -35,6 +35,11 @@ export const ProjectManager = {
             containerHTML += projectHTML;
         });
         projectContainer.innerHTML = containerHTML;
+        this.projectStorage.forEach((project, index) => {
+            document.querySelector(`.js-project-card-${project.projectId}`).addEventListener('click', () => {
+                project.renderTaskList();
+            })
+        })
     },
 
 }
