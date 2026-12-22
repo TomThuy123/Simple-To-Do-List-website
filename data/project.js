@@ -11,6 +11,7 @@ export const ProjectManager = {
 
         this.renderProjectList();
         newProject.renderTaskList();
+        document.querySelector('.task-section-title').innerHTML = `${newProject.projectName}`;
         return newProject; 
     },
     renderProjectList(){
@@ -50,6 +51,7 @@ export const ProjectManager = {
             // Select Project
             document.querySelector(`.js-project-card-${project.projectId}`).addEventListener('click', () => {
                 project.renderTaskList();
+                document.querySelector('.task-section-title').innerHTML = `${project.projectName}`;
             })
             // Select Date
             const dateInput = document.querySelector(`.js-due-date-input-${project.projectId}`);
@@ -63,13 +65,15 @@ export const ProjectManager = {
             });
             // Subtask count
             let totalSubtask = 0;
+            let doneSubtask = 0;
             project.taskList.forEach((task, index) => {
                 totalSubtask += task.subtaskList.length;
+                doneSubtask += task.subtaskList.filter((subtask) => subtask.state).length;
             })
             const subtaskCountElement = document.querySelector(`.js-subtask-count-${project.projectId}`)
             const checkBoxElement = document.querySelector(`.js-project-card-square-check-${project.projectId}`)
             if(totalSubtask){
-                subtaskCountElement.innerHTML = `0/${totalSubtask}`;
+                subtaskCountElement.innerHTML = `${doneSubtask}/${totalSubtask}`;
                 checkBoxElement.style.opacity = 1;
             }
             else{
@@ -78,7 +82,10 @@ export const ProjectManager = {
             }
             // Renaming project name
             const title = document.querySelector(`.js-project-title-text-${project.projectId}`);
-            adjustEditable(title, 30, (newName) => { project.projectName = newName; });
+            adjustEditable(title, 30, (newName) => { 
+                project.projectName = newName; 
+                document.querySelector('.task-section-title').innerHTML = `${newName}`;
+            });
         })
     },
 
@@ -165,9 +172,10 @@ class Task {
         let subtaskHTML = ``
         this.subtaskList.forEach((subtask, index) => {
             // Insert each subtask's detail
+            const subtaskTrueClass = (!subtask.state) ? '' : 'subtask-true';
             subtaskHTML += `
                 <div class = "subtask-item"> 
-                    <div class = "subtask-false"> </div>
+                    <div class = "subtask-false | js-subtask-state-${subtask.subtaskId} | ${subtaskTrueClass}"> </div>
                     <div class = "subtask-content | js-subtask-content-${subtask.subtaskId}" contenteditable = "true" 
                     spellcheck = "false">${subtask.subtaskName}</div>
                 </div>
@@ -191,6 +199,19 @@ class Task {
             // Renaming subtask
             const title = document.querySelector(`.js-subtask-content-${subtask.subtaskId}`)
             adjustEditable(title, 60, (newName) => { subtask.subtaskName = newName; });
+            const subtaskStateButton = document.querySelector(`.js-subtask-state-${subtask.subtaskId}`);
+            subtaskStateButton.addEventListener('click', (event) => {
+                event.stopPropagation();
+                if(!subtask.state){
+                    subtask.state = true;
+                    subtaskStateButton.classList.add("subtask-true");
+                }
+                else{
+                    subtask.state = false
+                    subtaskStateButton.classList.remove("subtask-true");
+                }
+                ProjectManager.renderProjectList();
+            })
         })
     }
 }
@@ -198,10 +219,12 @@ class Task {
 class Subtask {
     constructor(){
         this.subtaskId = crypto.randomUUID();
-        this.subtaskName = 'New subtask'
+        this.subtaskName = 'New subtask';
+        this.state = false;
     }
     subtaskId;
     subtaskName;
+    state;
 }
 
 // Functions

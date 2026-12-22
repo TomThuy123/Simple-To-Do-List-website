@@ -98,6 +98,11 @@
     min-width: 100px;
     min-height: 1.2em;   
     user-select: none;
+
+    border-radius: 4px;
+}
+.task-card-content:focus{
+    outline: 2px solid rgb(40, 155, 255);
 }
 
 /* Task add button */
@@ -192,6 +197,12 @@
     mask-position: center;
 
     margin-right: 5px;
+
+    cursor: pointer;
+}
+
+.subtask-true {
+    mask-image: url("../../images/square-check-true.svg");
 }
 
 /* Subtask editable content*/
@@ -199,7 +210,12 @@
 .subtask-content {
     min-width: 100px;
     min-height: 1.2em;   
-    user-select: text
+    user-select: text;
+    border-radius: 4px;
+}
+
+.subtask-content:focus {
+    outline: 2px solid rgb(40, 155, 255);
 }
 
 /* Subtask add button */

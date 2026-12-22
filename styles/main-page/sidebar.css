@@ -198,6 +198,10 @@
     user-select: none;
 }
 
+.project-title-text:focus{
+    outline: 2px solid rgb(120, 120, 120);
+}
+
 /* Project card detail container*/
 
 .project-card-detail {
